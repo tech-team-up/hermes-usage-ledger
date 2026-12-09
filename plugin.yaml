@@ -1,0 +1,17 @@
+name: usage_ledger
+label: Usage ledger
+kind: standalone
+version: 1.0.0
+manifest_version: 2
+author: TechTeamUp
+description: >
+  One row per model call (main turns, helpers, cron jobs, one-shots, the background
+  memory/skill review and non-streamed auxiliary calls such as compression, titles and
+  vision) in a local SQLite ledger: time, session, platform, model, provider, credential
+  pool account label (main calls), input / output / cache read / cache write / reasoning
+  tokens, message count and a hash of the tool calls made. Observer only and fail-open:
+  a ledger fault never touches a turn.
+requires_hermes: ">=0.21.7"
+provides_hooks:
+  - post_api_request
+  - post_auxiliary_call
